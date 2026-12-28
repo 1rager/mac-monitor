@@ -1,0 +1,25 @@
+import CoreGraphics
+import Testing
+@testable import MonitorCore
+
+@Test func placesSegmentsWithSpacing() {
+    let layout = TrayLayout(widths: [30, 20, 50], spacing: 10)
+    #expect(layout.frames == [0...30, 40...60, 70...120])
+    #expect(layout.totalWidth == 120)
+}
+
+@Test func clickPicksSegmentOrNearest() {
+    let layout = TrayLayout(widths: [30, 20], spacing: 10)
+    #expect(layout.index(at: 5) == 0)
+    #expect(layout.index(at: 50) == 1)
+    #expect(layout.index(at: 33) == 0)
+    #expect(layout.index(at: 38) == 1)
+    #expect(layout.index(at: -4) == 0)
+    #expect(layout.index(at: 500) == 1)
+}
+
+@Test func emptyLayout() {
+    let layout = TrayLayout(widths: [], spacing: 10)
+    #expect(layout.totalWidth == 0)
+    #expect(layout.index(at: 5) == nil)
+}

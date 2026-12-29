@@ -34,7 +34,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         }
         // Com a janela aberta, o app aparece no Dock e no Cmd+Tab, para ela não se perder atrás das outras.
         NSApp.setActivationPolicy(.regular)
-        NSApp.activate()
+        NSApp.comeToFront()
         if window?.isMiniaturized == true { window?.deminiaturize(nil) }
         window?.makeKeyAndOrderFront(nil)
     }

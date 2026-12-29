@@ -105,7 +105,7 @@ final class DesktopController: NSObject, ObservableObject {
         let editor = DesktopEditorWindow(desktop: self, store: store, engine: engine) { [weak self] in self?.finishEditing() }
         self.editor = editor
         apply()
-        NSApp.activate()
+        NSApp.comeToFront()
         editor.makeKeyAndOrderFront(nil)
     }
 

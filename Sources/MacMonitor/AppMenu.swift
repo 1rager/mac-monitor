@@ -37,3 +37,11 @@ private final class ActionItem: NSMenuItem {
 
     @objc private func chosen() { run() }
 }
+
+extension NSApplication {
+    /// Para janelas que a pessoa acabou de pedir.
+    ///
+    /// `activate()` é só um pedido: vindo de um app sem ícone no Dock, o macOS o ignora sem avisar
+    /// e a janela abre atrás do app em uso.
+    func comeToFront() { activate(ignoringOtherApps: true) }
+}

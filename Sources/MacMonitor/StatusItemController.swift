@@ -9,7 +9,6 @@ final class StatusItemController: NSObject {
     private let status: TrayStatus
     private let actions: AppMenu.Actions
 
-    private static let padding: CGFloat = 4
     /// Segundos entre atualizações da cópia na tela inativa, que é a parte cara.
     private static let copyInterval: TimeInterval = 3
 
@@ -75,9 +74,9 @@ final class StatusItemController: NSObject {
             button.image = nil
             button.addSubview(view)
         }
-        let length = image.size.width + Self.padding * 2
+        let length = next.tray.buttonLength(contentWidth: image.size.width)
         if item.length != length { item.length = length }
-        let frame = CGRect(x: Self.padding, y: ((button.bounds.height - image.size.height) / 2).rounded(),
+        let frame = CGRect(x: next.tray.leadingMargin, y: ((button.bounds.height - image.size.height) / 2).rounded(),
                            width: image.size.width, height: image.size.height)
         if view.frame != frame { view.frame = frame }
         view.show(image, scale: next.scale)

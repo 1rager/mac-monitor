@@ -84,7 +84,7 @@ func corruptedFileIsBackedUp(content: String) throws {
 
 @Test func invalidValuesAreFixed() throws {
     let settings = try loaded("""
-    {"tray": {"spacing": 900, "items": [
+    {"tray": {"spacing": 900, "leadingMargin": -900, "trailingMargin": 900, "items": [
       {"id": "7B0E3C0E-0000-0000-0000-000000000001", "metric": "networkDownload", "style": {"chart": "ring", "windowMinutes": 7}},
       {"id": "7B0E3C0E-0000-0000-0000-000000000001", "metric": "cpuTotal"}]},
      "general": {"interval": 0}}
@@ -93,7 +93,16 @@ func corruptedFileIsBackedUp(content: String) throws {
     #expect(settings.tray.items[0].style.chart == MetricID.networkDownload.allowedCharts[0])
     #expect(settings.tray.items[0].style.windowMinutes == 1)
     #expect(TraySettings.spacingRange.contains(settings.tray.spacing))
+    #expect(settings.tray.leadingMargin == TraySettings.marginRange.lowerBound)
+    #expect(settings.tray.trailingMargin == TraySettings.marginRange.upperBound)
     #expect(Set(settings.tray.items.map(\.id)).count == 2)
+}
+
+@Test func fileWithoutMarginsGetsTheStandardOnes() throws {
+    let tray = try loaded(#"{"tray": {"spacing": 4, "items": []}}"#).tray
+    #expect(tray.spacing == 4)
+    #expect(tray.leadingMargin == AppSettings.standard.tray.leadingMargin)
+    #expect(tray.trailingMargin == AppSettings.standard.tray.trailingMargin)
 }
 
 @Test func metricsInUse() {

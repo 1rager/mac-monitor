@@ -97,10 +97,24 @@ struct TraySettingsView: View {
     private var barOptions: some View {
         Panel(title: texts[.bar]) {
             Toggle(texts[.separators], isOn: $store.settings.tray.separators)
-            LabeledContent(texts[.spacing]) {
-                Slider(value: $store.settings.tray.spacing, in: TraySettings.spacingRange).frame(maxWidth: 260)
+            Grid(alignment: .leading, verticalSpacing: 10) {
+                sliderRow(.spacing, $store.settings.tray.spacing, in: TraySettings.spacingRange)
+                // Arredondado aqui, e não com `step`, que encheria o controle de marcas.
+                sliderRow(.leadingMargin, rounded($store.settings.tray.leadingMargin), in: TraySettings.marginRange)
+                sliderRow(.trailingMargin, rounded($store.settings.tray.trailingMargin), in: TraySettings.marginRange)
             }
         }
+    }
+
+    private func sliderRow(_ title: TextKey, _ value: Binding<Double>, in range: ClosedRange<Double>) -> some View {
+        GridRow {
+            Text(texts[title]).accessibilityHidden(true)
+            Slider(value: value, in: range) { Text(texts[title]) }.labelsHidden().frame(maxWidth: 260)
+        }
+    }
+
+    private func rounded(_ value: Binding<Double>) -> Binding<Double> {
+        Binding(get: { value.wrappedValue }, set: { value.wrappedValue = $0.rounded() })
     }
 
     // MARK: Mudanças
@@ -174,6 +188,8 @@ private struct MenuBarPreview: View {
     @ViewBuilder private var tray: some View {
         if let image = TrayRenderer.image(store.settings, histories: engine.histories, now: engine.now, dark: true) {
             Image(nsImage: image)
+                .padding(.leading, store.settings.tray.leadingMargin)
+                .padding(.trailing, store.settings.tray.trailingMargin)
         } else {
             Image(systemName: "gauge.with.dots.needle.50percent")
         }

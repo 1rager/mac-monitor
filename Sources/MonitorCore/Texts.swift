@@ -11,7 +11,7 @@ public enum TextKey: String, CaseIterable, Sendable {
     case mapLabel, mapHint, blockRemoved, items, moveUp, moveDown
     case add, remove, moveLeft, moveRight
     case trayRisky, trayHidden, trayPreview
-    case bar, separators, spacing
+    case bar, separators, spacing, leadingMargin, trailingMargin
     case chart, period, legend, legendText, value, showValue, format, twoLines
     case color, automatic, byLevel, otherColor, yellowFrom, redFrom, yellowBelow, redBelow
     case openAtLogin, loginNeedsApproval, loginFailed
@@ -198,7 +198,9 @@ extension Texts {
         .trayPreview: ["Prévia do system tray", "Menu bar preview", "Vista previa de la barra de menús", "Aperçu de la barre des menus", "Vorschau der Menüleiste", "Anteprima della barra dei menu"],
         .bar: ["Barra", "Layout", "Diseño", "Disposition", "Layout", "Layout"],
         .separators: ["Separador entre os itens", "Separator between items", "Separador entre elementos", "Séparateur entre les éléments", "Trennlinie zwischen Elementen", "Separatore tra gli elementi"],
-        .spacing: ["Espaçamento", "Spacing", "Espaciado", "Espacement", "Abstand", "Spaziatura"],
+        .spacing: ["Espaçamento entre os itens", "Spacing between items", "Espaciado entre elementos", "Espacement entre les éléments", "Abstand zwischen Elementen", "Spaziatura tra gli elementi"],
+        .leadingMargin: ["Margem no início", "Margin at the start", "Margen al inicio", "Marge au début", "Rand am Anfang", "Margine all’inizio"],
+        .trailingMargin: ["Margem no fim", "Margin at the end", "Margen al final", "Marge à la fin", "Rand am Ende", "Margine alla fine"],
         .chart: ["Gráfico", "Chart", "Gráfico", "Graphique", "Diagramm", "Grafico"],
         .period: ["Período", "Period", "Periodo", "Période", "Zeitraum", "Periodo"],
         .legend: ["Legenda", "Label", "Etiqueta", "Légende", "Beschriftung", "Etichetta"],

@@ -2,11 +2,23 @@ import Foundation
 
 public struct TraySettings: Codable, Equatable, Sendable {
     public static let spacingRange: ClosedRange<Double> = 4...24
+    /// O macOS já soma 8 pt de cada lado do ícone; -8 é a borda dele, o limite sem cortar o desenho.
+    public static let marginRange: ClosedRange<Double> = -8...8
     static let maximumItems = 50
 
     public var items: [DisplayItem]
     public var separators: Bool
+    /// Entre os itens.
     public var spacing: Double
+    /// Antes do primeiro item e depois do último, em pontos inteiros. O fim padrão é menor porque
+    /// o último valor costuma ter sobra: a largura dele é a do maior número possível.
+    public var leadingMargin: Double = 0
+    public var trailingMargin: Double = -4
+
+    /// Comprimento do ícone na barra; o conteúdo começa em `leadingMargin`.
+    public func buttonLength(contentWidth: CGFloat) -> CGFloat {
+        max(1, contentWidth + leadingMargin + trailingMargin)
+    }
 }
 
 public struct GeneralSettings: Codable, Equatable, Sendable {
@@ -118,6 +130,11 @@ extension TraySettings {
         separators = container.value(.separators, or: standard.separators)
         let spacing = container.value(.spacing, or: standard.spacing)
         self.spacing = min(Self.spacingRange.upperBound, max(Self.spacingRange.lowerBound, spacing))
+        func margin(_ key: CodingKeys, or standard: Double) -> Double {
+            min(Self.marginRange.upperBound, max(Self.marginRange.lowerBound, container.value(key, or: standard))).rounded()
+        }
+        leadingMargin = margin(.leadingMargin, or: standard.leadingMargin)
+        trailingMargin = margin(.trailingMargin, or: standard.trailingMargin)
     }
 }
 

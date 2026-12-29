@@ -23,3 +23,18 @@ import Testing
     #expect(layout.totalWidth == 0)
     #expect(layout.index(at: 5) == nil)
 }
+
+@Test func marginsSetTheButtonLength() {
+    var tray = AppSettings.standard.tray
+    tray.leadingMargin = 3
+    tray.trailingMargin = -5
+    #expect(tray.buttonLength(contentWidth: 100) == 98)
+}
+
+@Test func buttonLengthIsNeverNegative() {
+    // Comprimento negativo tem outro significado para o NSStatusItem.
+    var tray = AppSettings.standard.tray
+    tray.leadingMargin = TraySettings.marginRange.lowerBound
+    tray.trailingMargin = TraySettings.marginRange.lowerBound
+    #expect(tray.buttonLength(contentWidth: 8) == 1)
+}
